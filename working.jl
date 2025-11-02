@@ -1,26 +1,20 @@
 using LinearAlgebra
 using Plots
 
+# GEOMETRY Examples
+################################
+
 # # Simple beam - nodes along a line
 # n_nodes = 11
 # nodes = [[Float64(i-1) * 0.1, 0.0] for i in 1:n_nodes]
 
-# # L shaped beam
-# nodes = [
-#     [0.0, 0.0], [0.1, 0.0], [0.2, 0.0], [0.3, 0.0], [0.4, 0.0], [0.5, 0.0],  # horizontal
-#     [0.5, 0.1], [0.5, 0.2], [0.5, 0.3], [0.5, 0.4], [0.5, 0.5]              # vertical
-# ]
-# n_nodes = length(nodes)
-
-# Simple 2D truss (Warren truss style)
+# L shaped beam
 nodes = [
-    [0.0, 0.0],   # 1: bottom-left
-    [0.5, 0.0],   # 2: bottom-middle
-    [1.0, 0.0],   # 3: bottom-right
-    [0.25, 0.4],  # 4: top-left
-    [0.75, 0.4]   # 5: top-right
+    [0.0, 0.0], [0.1, 0.0], [0.2, 0.0], [0.3, 0.0], [0.4, 0.0], [0.5, 0.0],  # horizontal
+    [0.5, 0.1], [0.5, 0.2], [0.5, 0.3], [0.5, 0.4], [0.5, 0.5]              # vertical
 ]
 n_nodes = length(nodes)
+
 # Edge connectivity (connect consecutive nodes)
 edges = [[i, i+1] for i in 1:n_nodes-1]
 
